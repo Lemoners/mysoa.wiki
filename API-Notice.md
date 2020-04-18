@@ -2,9 +2,9 @@
 
 | API prefix | type | para | return type | description |
 | -- | -- | -- | -- | -- |
-| GET /api/record/area/:name | Record | province/country English name | [{id, name, updateTime, currentConfirmedCount, suspectedCount, deadCount}] |  |
-| GET /api/record/latest | Record | None | [{name, updateTime, currentConfirmedCount, suspectedCount, curedCount, deadCount}] | |
-| GET /api/record/all | Record | None | [{id, name, updateTime, currentConfirmedCount, suspectedCount, deadCount}] | Ordered by updateTime, descent |
+| GET /api/record/country/:name | Record | country English name | [{country, province, updateTime, confirmed, deaths, recovered}] |  |
+| GET /api/record/latest | Record | None | [{country, province: {province: {confirmed, deaths, recovered}, updateTime, confirmed, deaths, recovered}] | |
+| GET /api/record/all | Record | None | [{country, timeline: {date: {confirmed, deaths, recovered}},province: {province: {date: {confirmed, deaths, recovered}}} }] | |
 | GET /api/record/time/:time | Record | updateTime, timestamp | [{id, name, updateTime, currentConfirmedCount, suspectedCount, deadCount}] | Ordered by updateTime, descent |
 | GET /api/card/:provinceCode | BaiduIndex | provinceCode | [{id, province, date, type, index}] | Ordered by date, ascent |
 | GET /api/news/all | News | None | [{id, pubDate, sourceUrl, title, summary}] | Ordered by pubDate, descent |
