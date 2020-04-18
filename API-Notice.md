@@ -1,9 +1,14 @@
 - Current API
+p = province
+c = confirmed
+d = deaths
+r = recovered
+
 
 | API prefix | type | para | return type | description |
 | -- | -- | -- | -- | -- |
 | GET /api/record/country/:name | Record | country English name | [{country, province, updateTime, confirmed, deaths, recovered}] |  |
-| GET /api/record/latest | Record | None | [{country, province: {province: {confirmed, deaths, recovered}, updateTime, confirmed, deaths, recovered}] | |
+| GET /api/record/latest | Record | None | {date: {country: p: {p: {c:c, d:d, r:r}}, c, d, r}} | |
 | GET /api/record/all | Record | None | [{country, timeline: {date: {confirmed, deaths, recovered}},province: {province: {date: {confirmed, deaths, recovered}}} }] | |
 | GET /api/record/time/:time | Record | updateTime, timestamp | [{id, name, updateTime, currentConfirmedCount, suspectedCount, deadCount}] | Ordered by updateTime, descent |
 | GET /api/card/:provinceCode | BaiduIndex | provinceCode | [{id, province, date, type, index}] | Ordered by date, ascent |
