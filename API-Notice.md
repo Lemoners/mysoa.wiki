@@ -8,7 +8,7 @@ r = recovered
 | API prefix | type | para | return type | description |
 | -- | -- | -- | -- | -- |
 | GET /api/record/country/name/:name | Record | country English name | [{country, province, updateTime, confirmed, deaths, recovered}] |  |
-| GET /api/record/latest | Record | None | [{country, p: {p: {c, d, r}, updateTime, c, d, r}] | |
+| GET /api/record/latest | Record | None | {country, p: {p: {c, d, r}, updateTime, c, d, r} | |
 | GET /api/record/country/all | Record | None | {date: {country: p: {p: {c:c, d:d, r:r}}, c, d, r}} | |
 | GET /api/record/province/all | Record | None | {date: {p: {c:c, d:d, r:r}}} | | 
 | GET /api/record/time/:time | Record | updateTime, timestamp | [{id, name, updateTime, currentConfirmedCount, suspectedCount, deadCount}] | Ordered by updateTime, descent |
